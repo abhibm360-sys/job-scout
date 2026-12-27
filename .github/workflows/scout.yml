@@ -1,0 +1,43 @@
+name: scout
+
+on:
+  workflow_dispatch:
+    inputs:
+      strategy:
+        description: "frugal, greedy or both"
+        default: "both"
+  schedule:
+    - cron: "17 2 * * *"   # daily, 02:17 UTC
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scout
+  cancel-in-progress: false
+
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Run the agent
+        env:
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SENTRY_ORG: abhibm360
+        run: npm run scout -- --strategy "${{ github.event.inputs.strategy || 'both' }}"
+      - name: Commit the results page
+        run: |
+          git config user.name "job-scout[bot]"
+          git config user.email "job-scout@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "scout: run $(date -u +%F)"
+          git push

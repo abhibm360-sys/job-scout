@@ -1,0 +1,20 @@
+{
+  "title": "Backend / full-stack developer, 9 years",
+  "summary": "Nine years building web services and internal tools. Node.js and Python day to day, SQL (Postgres/MySQL), REST APIs, background jobs, CI on GitHub Actions, some React. Recent work: small AI-assisted tools (an MCP server, automation scripts, a browser game). Comfortable owning a service end to end; not looking for pure front-end or management roles.",
+  "skills": ["Node.js", "TypeScript", "Python", "PostgreSQL", "REST APIs", "GitHub Actions", "Docker", "React (basic)", "LLM APIs", "MCP tooling"],
+  "target_roles": ["Backend Engineer", "Software Engineer", "Full Stack Engineer", "Platform Engineer", "Developer Tools"],
+  "seniority": "mid to senior (individual contributor)",
+  "locations": ["Bengaluru", "India", "Remote"],
+  "avoid": ["staff/principal-only roles", "manager roles", "roles that need security clearance or US-only residence"],
+  "companies": [
+    "greenhouse:stripe",
+    "greenhouse:cloudflare",
+    "greenhouse:gitlab",
+    "ashby:openai",
+    "smartrecruiters:BoschGroup",
+    "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+    "Spotify",
+    "Notion",
+    "Vercel"
+  ]
+}
