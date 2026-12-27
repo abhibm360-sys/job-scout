@@ -12,6 +12,7 @@ export class ToolError extends Error {
 const MAX_SEARCH_RESULTS = 25;       // rows handed back to the model from one search
 const MAX_DESCRIPTION_CHARS = 6000;  // characters of a posting handed back to the model
 const MAX_SHORTLIST = 8;
+export const MAX_SEARCHES_PER_BOARD = 2;  // a second search must use different filters
 
 function str(v, name, { max = 200, required = true } = {}) {
   if (v === undefined || v === null || v === "") {
@@ -82,7 +83,7 @@ export const TOOL_DEFINITIONS = [
 
 // Executors. Each returns a JSON-serialisable result or throws ToolError / UpstreamError.
 export function makeTools(state) {
-  const seen = new Set();
+  const seen = new Map();
   return {
     async find_board({ company }) {
       const name = str(company, "company", { max: 80 });
@@ -94,12 +95,17 @@ export function makeTools(state) {
     async search_board({ board: b, query, location, remote_only, posted_within_days }) {
       const { system, board: slug } = board(b);
       const key = `${system}:${slug}`;
-      if (seen.has(key)) throw new ToolError(`board ${key} was already searched in this run; use the rows you have`);
-      seen.add(key);
       const q = str(query, "query", { max: 80, required: false });
       const loc = str(location, "location", { max: 80, required: false });
       const days = posted_within_days === undefined || posted_within_days === null ? undefined : Number(posted_within_days);
       if (days !== undefined && !(Number.isInteger(days) && days >= 1 && days <= 365)) throw new ToolError("posted_within_days must be an integer from 1 to 365");
+      // One board may be searched twice, but only with a different filter: the first real run showed the model
+      // narrowing a big board with a query after a location search, which is useful; repeating the same call is not.
+      const sig = `${key}|${q ?? ""}|${loc ?? ""}|${Boolean(remote_only)}|${posted_within_days ?? ""}`;
+      const prior = seen.get(key) || [];
+      if (prior.includes(sig)) throw new ToolError(`board ${key} was already searched with these filters; use the rows you have`);
+      if (prior.length >= MAX_SEARCHES_PER_BOARD) throw new ToolError(`board ${key} was already searched ${MAX_SEARCHES_PER_BOARD} times in this run; use the rows you have`);
+      seen.set(key, [...prior, sig]);
       const res = await fetchJobs(system, slug, { limit: 100, q, filtered: Boolean(q || loc || remote_only || days), deep: Boolean(remote_only || days) });
       if (!res) throw new ToolError(`no public board found at ${key}`);
       const { jobs, excludedNoDate } = filterJobs(res.jobs, { q, location: loc, remote: Boolean(remote_only), days });

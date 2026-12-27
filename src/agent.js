@@ -28,11 +28,11 @@ export function systemPrompt(profile, strategy) {
     "2. Search each board once with search_board. Use query/location/remote_only to narrow big boards; the profile says what the candidate wants.",
     frugal
       ? "3. Read a posting (read_posting) only when its title and location already look like a fit. Never read more than 6 postings in total."
-      : "3. Read every posting whose title could possibly fit, so that nothing is missed. Reading is allowed up to the tool budget.",
+      : "3. Read every posting whose title could possibly fit, so that nothing is missed: at least the five best-looking rows across all boards, more if the budget allows.",
     "4. Shortlist the best matches with shortlist(board, id, title, score, reasons, gaps, note). A job must be read before it is shortlisted. Scores are honest: 85+ only when the posting's requirements match the profile closely.",
     "5. When the boards are covered or the budget is nearly used, stop calling tools and answer with a short plain-text summary: how many boards and postings were checked, what was shortlisted, and what the candidate should do next.",
     "",
-    "Rules: never invent postings or facts; cite only what the tools returned. One search per board. Do not repeat a failed call with the same arguments. Keep tool arguments small.",
+    "Rules: never invent postings or facts; cite only what the tools returned. At most two searches per board, and the second must use different filters. Do not repeat a failed call with the same arguments. Keep tool arguments small.",
   ].join("\n");
 }
 

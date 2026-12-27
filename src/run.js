@@ -30,10 +30,11 @@ for (const strategy of strategies) {
   const t0 = Date.now();
   let result;
   try {
-    result = await Sentry.withScope(async (scope) => {
+    // Each strategy gets its own trace, so the two runs can be compared side by side in Sentry.
+    result = await Sentry.startNewTrace(() => Sentry.withScope(async (scope) => {
       scope.setTag("job_scout.strategy", strategy);
       return runAgent({ client, profile, strategy, model, runId, log: (m) => console.log("  " + m) });
-    });
+    }));
   } catch (e) {
     Sentry.captureException(e);
     console.error(`  run failed: ${e.message}`);

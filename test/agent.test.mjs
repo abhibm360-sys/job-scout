@@ -13,7 +13,7 @@ const profile = { title: "Backend developer", skills: ["Node.js", "Python"], tar
 function plan(turn, contents) {
   switch (turn) {
     case 1: return [fc("find_board", { company: "Spotify" }), fc("search_board", { board: "greenhouse:stripe", query: "engineer" })];
-    case 2: return [fc("search_board", { board: "greenhouse:stripe" })]; // second search of the same board: refused by the tool
+    case 2: return [fc("search_board", { board: "greenhouse:stripe", query: "engineer" })]; // the same search again: refused by the tool
     case 3: return [fc("read_posting", { board: "greenhouse:stripe", id: "101" })];
     case 4: return [fc("shortlist", { board: "greenhouse:stripe", id: "101", title: "Backend Engineer, Payments", score: 82, reasons: "Node/Python and Postgres match; Bengaluru office.", gaps: "Kafka" })];
     default: {
@@ -77,7 +77,7 @@ test("the trace has the agent span, one chat span per model call, and one tool s
   const failed = tools[2];
   assert.equal(failed.data["error.type"], "ToolError");
   assert.notEqual(failed.status, "ok");
-  assert.match(failed.data["gen_ai.tool.call.result"], /already searched/);
+  assert.match(failed.data["gen_ai.tool.call.result"], /already searched with these filters/);
   assert.equal(JSON.parse(tools[1].data["gen_ai.tool.call.arguments"]).query, "engineer");
   // every span belongs to the same trace as the agent span
   assert.ok(spans.every((s) => s.trace_id === agent[0].trace_id), "all spans share one trace");
@@ -89,10 +89,16 @@ test("tool validation refuses bad arguments without calling any board", async ()
   const t = makeTools(state);
   const before = boards.hits.length;
   await assert.rejects(t.search_board({ board: "not a board" }), /not a known job-board address/);
+  assert.equal(boards.hits.length, before, "no network call was made for a bad board");
   await assert.rejects(t.search_board({ board: "greenhouse:stripe", posted_within_days: 0 }), /posted_within_days/);
+  // a board may be searched twice with different filters, not a third time
+  const a = await t.search_board({ board: "greenhouse:stripe", location: "Bengaluru" });
+  assert.equal(a.matching, 1);
+  const b = await t.search_board({ board: "greenhouse:stripe", query: "staff" });
+  assert.equal(b.matching, 1);
+  await assert.rejects(t.search_board({ board: "greenhouse:stripe", query: "sales" }), /2 times/);
   await assert.rejects(t.shortlist({ board: "greenhouse:stripe", id: "9", title: "x", score: 50, reasons: "r" }), /read the posting/);
   await assert.rejects(t.shortlist({ board: "greenhouse:stripe", id: "9", title: "x", score: 101, reasons: "r" }), /score/);
-  assert.equal(boards.hits.length, before, "no network call was made");
 });
 
 test("the loop stops at the tool budget and says so", async () => {
