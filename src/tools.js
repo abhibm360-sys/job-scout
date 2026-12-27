@@ -109,6 +109,7 @@ export function makeTools(state) {
       const res = await fetchJobs(system, slug, { limit: 100, q, filtered: Boolean(q || loc || remote_only || days), deep: Boolean(remote_only || days) });
       if (!res) throw new ToolError(`no public board found at ${key}`);
       const { jobs, excludedNoDate } = filterJobs(res.jobs, { q, location: loc, remote: Boolean(remote_only), days });
+      state.rowsSeen = (state.rowsSeen || 0) + Math.min(jobs.length, MAX_SEARCH_RESULTS);
       return { board: key, total_on_board: res.total, matching: jobs.length, complete: res.complete, excluded_no_date: excludedNoDate,
         rows: jobs.slice(0, MAX_SEARCH_RESULTS).map((j) => row(j, key)) };
     },

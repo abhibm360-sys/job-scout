@@ -16,7 +16,7 @@ function runCard(r, sentryOrg) {
   const steps = r.log.map((l, i) => `<li class="${l.ok ? "" : "err"}"><code>${esc(l.tool)}</code> ${esc(JSON.stringify(l.args)).slice(0, 110)} <span class="muted">→ ${esc(l.summary)} · ${l.ms} ms</span></li>`).join("");
   return `
   <section class="run">
-    <h2>${esc(r.strategy)} strategy <span class="muted">· ${r.turns} model turns · ${r.toolCalls} tool calls (${r.toolErrors} failed) · ${r.tokens.total.toLocaleString()} tokens · ${(r.ms / 1000).toFixed(0)} s · stopped: ${esc(r.stopReason)}</span></h2>
+    <h2>${esc(r.strategy)} strategy <span class="muted">· ${r.turns} model turns · ${r.toolCalls} tool calls (${r.toolErrors} failed) · ${r.postingsRead ?? "?"} postings read${r.nudges ? " · nudged once" : ""} · ${r.tokens.total.toLocaleString()} tokens · ${(r.ms / 1000).toFixed(0)} s · stopped: ${esc(r.stopReason)}</span></h2>
     <p class="summary">${esc(r.summary)}</p>
     ${traceLink ? `<p class="muted">Sentry trace: <a href="${traceLink}" rel="noopener">${r.traceId}</a> (the org's members can open it; the write-up shows screenshots)</p>` : ""}
     <table><thead><tr><th>Fit</th><th>Role</th><th>Why</th></tr></thead><tbody>${rows || `<tr><td colspan="3" class="muted">nothing shortlisted</td></tr>`}</tbody></table>

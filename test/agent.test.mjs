@@ -112,3 +112,23 @@ test("the loop stops at the tool budget and says so", async () => {
     assert.match(r.summary, /Stopped early/);
   } finally { await g.close(); }
 });
+
+test("a premature 'no match' is pushed back once, then accepted", async () => {
+  captured.envelopes.length = 0;
+  // turn 1 searches, turn 2 gives up without reading, turn 3 (after the nudge) reads and shortlists, turn 4 summarises
+  const g = await startFakeGemini((turn) => {
+    if (turn === 1) return [fc("search_board", { board: "greenhouse:stripe" })];
+    if (turn === 2) return [{ text: "Nothing fits." }];
+    if (turn === 3) return [fc("read_posting", { board: "greenhouse:stripe", id: "101" }), fc("shortlist", { board: "greenhouse:stripe", id: "101", title: "Backend Engineer, Payments", score: 70, reasons: "fits" })];
+    return [{ text: "One role shortlisted." }];
+  });
+  try {
+    const client = makeClient({ apiKey: "k", baseUrl: g.baseUrl });
+    const r = await runAgent({ client, profile, strategy: "frugal", model: "gemini-test", runId: "run-3" });
+    assert.equal(r.nudges, 1);
+    assert.equal(r.postingsRead, 1);
+    assert.equal(r.shortlist.length, 1);
+    assert.equal(r.turns, 4);
+    assert.match(g.calls[2].request.contents.at(-1).parts[0].text, /stopped without reading/);
+  } finally { await g.close(); }
+});

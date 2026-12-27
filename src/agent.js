@@ -37,7 +37,18 @@ export function systemPrompt(profile, strategy) {
 }
 
 function newState() {
-  return { shortlist: [], read: new Set(), urls: new Map(), toolCalls: 0, toolErrors: 0, turns: 0, tokens: { input: 0, output: 0, total: 0 }, stopReason: null, log: [] };
+  return { shortlist: [], read: new Set(), urls: new Map(), toolCalls: 0, toolErrors: 0, turns: 0, nudges: 0, rowsSeen: 0, tokens: { input: 0, output: 0, total: 0 }, stopReason: null, log: [] };
+}
+
+// Returns the push-back message for a premature stop, or null when the stop is acceptable.
+export function nudgeFor(state, limits) {
+  if (state.nudges >= 1 || state.shortlist.length > 0) return null;
+  if (state.toolCalls >= limits.maxToolCalls - 2 || state.tokens.total >= limits.maxTotalTokens * 0.8) return null;
+  if (state.rowsSeen === 0) return null;
+  if (state.read.size === 0) {
+    return "You stopped without reading a single posting, so nothing above is based on a posting's text. Pick the five search rows that fit the profile best (title, location or remote, seniority), call read_posting on each, then shortlist the ones that fit and only then write the summary. Say a posting does not fit only after reading it.";
+  }
+  return "You read postings but shortlisted none. If any of them fits the profile at 60 or better, call shortlist for it with honest scores; if truly none fits, read up to three more candidates from the search rows before concluding.";
 }
 
 function usage(res) {
@@ -145,7 +156,17 @@ export async function runAgent({ client, profile, strategy = "frugal", model = D
         contents.push(content);
         const calls = (content.parts || []).filter((p) => p.functionCall).map((p) => p.functionCall);
         if (!calls.length) {
-          finalText = (content.parts || []).map((p) => p.text || "").join("").trim();
+          const text = (content.parts || []).map((p) => p.text || "").join("").trim();
+          // The second real run ended with "no match" after reading nothing: the model judged postings from search
+          // rows alone. One push-back is allowed; it shows up in the trace as an extra turn.
+          const nudge = nudgeFor(state, limits);
+          if (nudge) {
+            state.nudges++;
+            contents.push({ role: "user", parts: [{ text: nudge }] });
+            log(`turn ${state.turns}: no tool calls; nudged (${state.read.size} read, ${state.shortlist.length} shortlisted)`);
+            continue;
+          }
+          finalText = text;
           state.stopReason = "done";
           break;
         }
@@ -169,6 +190,8 @@ export async function runAgent({ client, profile, strategy = "frugal", model = D
         "job_scout.turns": state.turns,
         "job_scout.tool_calls": state.toolCalls,
         "job_scout.tool_errors": state.toolErrors,
+        "job_scout.nudges": state.nudges,
+        "job_scout.postings_read": state.read.size,
         "job_scout.shortlisted": state.shortlist.length,
         "job_scout.stop_reason": state.stopReason,
       });
@@ -177,5 +200,6 @@ export async function runAgent({ client, profile, strategy = "frugal", model = D
   );
 
   return { runId, strategy, model, summary, shortlist: state.shortlist.sort((a, b) => b.score - a.score), tokens: state.tokens,
-    turns: state.turns, toolCalls: state.toolCalls, toolErrors: state.toolErrors, stopReason: state.stopReason, log: state.log, traceId };
+    turns: state.turns, toolCalls: state.toolCalls, toolErrors: state.toolErrors, nudges: state.nudges, postingsRead: state.read.size,
+    stopReason: state.stopReason, log: state.log, traceId };
 }
