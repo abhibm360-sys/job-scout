@@ -18,19 +18,52 @@
   },
   "runs": [
     {
-      "runId": "2026-12-27-frugal-3a5057a2",
+      "runId": "2026-12-27-frugal-ed41143c",
       "strategy": "frugal",
       "model": "gemini-3.5-flash-lite",
-      "summary": "I checked 6 company boards (Spotify, Notion, Vercel, Stripe, Cloudflare, GitLab, and OpenAI) and reviewed numerous listings matching backend/full-stack engineer roles. \n\nWhile companies like Stripe (Bengaluru) and GitLab/Notion/OpenAI have various software engineering roles, none currently align with a remote-from-India or Bengaluru mid-to-senior individual contributor backend/full-stack profile that doesn't require US/Europe residency or clearance. \n\n### Summary:\n- **Boards Checked:** 7 boards (Spotify had no public board; Notion, Vercel, Stripe, Cloudflare, GitLab, OpenAI were successfully queried).\n- **Postings Reviewed:** Checked across developer, backend, and full-stack categories.\n- **Shortlisted:** 0 roles matched the strict location (Bengaluru / India / Remote-global without residency restrictions) and seniority criteria.\n\n### Next Steps:\nThe candidate should continue monitoring boards for newly posted backend or full-stack remote roles in India/Bengaluru or explore companies that explicitly hire globally without country constraints.",
-      "shortlist": [],
+      "summary": "Checked 4 company boards, inspected 5 specific job postings using `read_posting`, and shortlisted 3 matching roles based on actual job requirements and candidate profile alignment.\n\n**Summary of action:**\n- **OpenAI (`ashby:openai`)**: Read postings for *Backend Software Engineer (Applied Foundations)*, *Software Engineer, Backend — ChatGPT Voice*, and *Backend Engineer (Consumer Devices)*. Shortlisted the Applied Foundations and Consumer Devices roles (Score: 78) as they match backend architecture and Python/systems background, though they require San Francisco presence/relocation.\n- **Notion (`ashby:notion`)**: Read the *Software Engineer, Developer Platform* posting. Shortlisted (Score: 80) due to strong alignment with APIs, integrations, and developer tooling experience, noting minor gaps in required years (10+ vs 9) and SF/NYC hybrid requirement.\n- **GitLab (`greenhouse:gitlab`)**: Read the *Associate Backend Engineer* posting. Determined it was misaligned on seniority/compensation level (associate/entry-level compared to candidate's 9 years of experience).\n\n**Next Steps for Candidate:**\nReview the shortlisted roles at OpenAI and Notion, and apply if open to relocation or hybrid setups in the US, or continue monitoring remote-first boards for senior backend positions matching profile requirements.",
+      "shortlist": [
+        {
+          "board": "ashby:notion",
+          "id": "1fc309c8-da20-4ff2-84c7-8b863ece2b0a",
+          "title": "Software Engineer, Developer Platform",
+          "score": 80,
+          "reasons": "Great alignment on developer platform work, APIs, and AI/MCP tooling familiarity. Requires 10+ years (candidate has 9) and SF/NYC hybrid setup.",
+          "gaps": "Requires 10+ years of experience and SF/NYC hybrid presence.",
+          "note": "Developing APIs, integration infrastructure, and developer tools is a great fit for my recent work on automation scripts and developer tools.",
+          "url": "https://jobs.ashbyhq.com/notion/1fc309c8-da20-4ff2-84c7-8b863ece2b0a"
+        },
+        {
+          "board": "ashby:openai",
+          "id": "b398e1c6-0c32-4464-bb34-6ccda901b688",
+          "title": "Backend Software Engineer, Applied Foundations",
+          "score": 78,
+          "reasons": "Matches profile for backend software engineering and Python/API expertise. Requires being based in San Francisco, which falls outside the candidate's preferred locations (Bengaluru, India, Remote).",
+          "gaps": "Requires US-based residency/relocation to San Francisco and Python/Go focus.",
+          "note": "Building robust backend systems and APIs to support core products at scale aligns well with my nine years of backend and API development experience.",
+          "url": "https://jobs.ashbyhq.com/openai/b398e1c6-0c32-4464-bb34-6ccda901b688"
+        },
+        {
+          "board": "ashby:openai",
+          "id": "8e301350-62fb-4251-bc34-c7036498f08c",
+          "title": "Backend Engineer, Consumer Devices",
+          "score": 78,
+          "reasons": "Strong technical match for 7+ years backend experience, Python proficiency, and system architecture. Requires San Francisco hybrid presence.",
+          "gaps": "Requires US-based residency/relocation to San Francisco.",
+          "note": "Designing and scaling backend systems and APIs maps directly to my background in building web services and owning infrastructure end-to-end.",
+          "url": "https://jobs.ashbyhq.com/openai/8e301350-62fb-4251-bc34-c7036498f08c"
+        }
+      ],
       "tokens": {
-        "input": 23483,
-        "output": 416,
-        "total": 23899
+        "input": 47505,
+        "output": 1457,
+        "total": 48962
       },
-      "turns": 4,
-      "toolCalls": 9,
+      "turns": 6,
+      "toolCalls": 18,
       "toolErrors": 0,
+      "nudges": 1,
+      "postingsRead": 5,
       "stopReason": "done",
       "log": [
         {
@@ -39,7 +72,7 @@
             "company": "Spotify"
           },
           "ok": true,
-          "ms": 301,
+          "ms": 349,
           "summary": "no board found"
         },
         {
@@ -48,7 +81,7 @@
             "company": "Notion"
           },
           "ok": true,
-          "ms": 4002,
+          "ms": 195,
           "summary": "ashby:notion"
         },
         {
@@ -57,18 +90,247 @@
             "company": "Vercel"
           },
           "ok": true,
-          "ms": 358,
+          "ms": 202,
+          "summary": "greenhouse:vercel"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "query": "Backend",
+            "board": "greenhouse:stripe",
+            "location": "India"
+          },
+          "ok": true,
+          "ms": 57,
+          "summary": "0 of 721 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "location": "India",
+            "query": "Engineer",
+            "board": "greenhouse:cloudflare"
+          },
+          "ok": true,
+          "ms": 46,
+          "summary": "0 of 541 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "board": "greenhouse:gitlab",
+            "remote_only": true
+          },
+          "ok": true,
+          "ms": 46,
+          "summary": "233 of 246 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "query": "Backend",
+            "board": "ashby:openai"
+          },
+          "ok": true,
+          "ms": 229,
+          "summary": "6 of 878 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "location": "Bengaluru",
+            "board": "smartrecruiters:BoschGroup",
+            "query": "Python"
+          },
+          "ok": true,
+          "ms": 787,
+          "summary": "0 of 4000 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "board": "ashby:notion",
+            "remote_only": true
+          },
+          "ok": true,
+          "ms": 55,
+          "summary": "109 of 174 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "remote_only": true,
+            "board": "greenhouse:vercel"
+          },
+          "ok": true,
+          "ms": 38,
+          "summary": "7 of 81 rows match"
+        },
+        {
+          "tool": "read_posting",
+          "args": {
+            "board": "ashby:openai",
+            "id": "b398e1c6-0c32-4464-bb34-6ccda901b688"
+          },
+          "ok": true,
+          "ms": 211,
+          "summary": "Backend Software Engineer, Applied Foundations (4593 chars)"
+        },
+        {
+          "tool": "read_posting",
+          "args": {
+            "board": "ashby:openai",
+            "id": "d22b6934-3bdc-459f-b801-87195d79be8a"
+          },
+          "ok": true,
+          "ms": 450,
+          "summary": "Software Engineer, Backend — ChatGPT Voice (3899 chars)"
+        },
+        {
+          "tool": "read_posting",
+          "args": {
+            "board": "ashby:openai",
+            "id": "8e301350-62fb-4251-bc34-c7036498f08c"
+          },
+          "ok": true,
+          "ms": 243,
+          "summary": "Backend Engineer, Consumer Devices (4920 chars)"
+        },
+        {
+          "tool": "read_posting",
+          "args": {
+            "id": "8955474002",
+            "board": "greenhouse:gitlab"
+          },
+          "ok": true,
+          "ms": 45,
+          "summary": "Associate Backend Engineer (6000 chars)"
+        },
+        {
+          "tool": "read_posting",
+          "args": {
+            "board": "ashby:notion",
+            "id": "1fc309c8-da20-4ff2-84c7-8b863ece2b0a"
+          },
+          "ok": true,
+          "ms": 58,
+          "summary": "Software Engineer, Developer Platform (6000 chars)"
+        },
+        {
+          "tool": "shortlist",
+          "args": {
+            "gaps": "Requires US-based residency/relocation to San Francisco and Python/Go focus.",
+            "note": "Building robust backend systems and APIs to support core products at scale aligns well with my nine years of backend and API development experience.",
+            "score": 78,
+            "id": "b398e1c6-0c32-4464-bb34-6ccda901b688",
+            "reasons": "Matches profile for backend software engineering and Python/API expertise. Requires being based in San Francisco, which falls outside the candidate's preferred locations (Bengaluru, India, Remote).",
+            "title": "Backend Software Engineer, Applied Foundations",
+            "board": "ashby:openai"
+          },
+          "ok": true,
+          "ms": 1,
+          "summary": "shortlisted (1)"
+        },
+        {
+          "tool": "shortlist",
+          "args": {
+            "reasons": "Strong technical match for 7+ years backend experience, Python proficiency, and system architecture. Requires San Francisco hybrid presence.",
+            "id": "8e301350-62fb-4251-bc34-c7036498f08c",
+            "note": "Designing and scaling backend systems and APIs maps directly to my background in building web services and owning infrastructure end-to-end.",
+            "board": "ashby:openai",
+            "score": 78,
+            "title": "Backend Engineer, Consumer Devices",
+            "gaps": "Requires US-based residency/relocation to San Francisco."
+          },
+          "ok": true,
+          "ms": 0,
+          "summary": "shortlisted (2)"
+        },
+        {
+          "tool": "shortlist",
+          "args": {
+            "id": "1fc309c8-da20-4ff2-84c7-8b863ece2b0a",
+            "reasons": "Great alignment on developer platform work, APIs, and AI/MCP tooling familiarity. Requires 10+ years (candidate has 9) and SF/NYC hybrid setup.",
+            "note": "Developing APIs, integration infrastructure, and developer tools is a great fit for my recent work on automation scripts and developer tools.",
+            "gaps": "Requires 10+ years of experience and SF/NYC hybrid presence.",
+            "board": "ashby:notion",
+            "title": "Software Engineer, Developer Platform",
+            "score": 80
+          },
+          "ok": true,
+          "ms": 0,
+          "summary": "shortlisted (3)"
+        }
+      ],
+      "traceId": "97935af09e8c4a7ea41dca5d9c956726",
+      "ms": 11013,
+      "date": "2026-12-27"
+    },
+    {
+      "runId": "2026-12-27-greedy-fad3f43c",
+      "strategy": "greedy",
+      "model": "gemini-3.5-flash-lite",
+      "summary": "Checked 6 company boards (`greenhouse:stripe`, `greenhouse:cloudflare`, `greenhouse:gitlab`, `ashby:openai`, `smartrecruiters:BoschGroup`, `ashby:notion`, and `greenhouse:vercel`), reviewed multiple open engineering roles, read 3 matching job postings in full, and successfully shortlisted 1 role.\n\n### Summary of Actions & Findings\n- **Boards & Postings Checked**: \n  - **Stripe** (`greenhouse:stripe`): 4 roles found in India; read *Software Engineer, Financial Business Insights* (`7543868`).\n  - **Notion** (`ashby:notion`): 174 roles found; read *Software Engineer, Developer Platform* (`1fc309c8-da20-4ff2-84c7-8b863ece2b0a`). Note: Requires in-office attendance in SF/NY on anchor days, so not shortlisted.\n  - **Vercel** (`greenhouse:vercel`): 81 roles found; read *Forward-Deployed Engineer* (`5778418004`). Note: Hybrid in London/Berlin, so not shortlisted.\n  - **GitLab**, **OpenAI**, **Cloudflare**, and **Bosch Group**: Searched with location/query filters; no roles matching the candidate's local/remote/seniority profile were found or suitable for immediate shortlisting.\n\n### Shortlisted Role\n1. **Stripe – Software Engineer, Financial Business Insights** (Board: `greenhouse:stripe`, ID: `7543868`)\n   - **Fit Score**: 85 / 100\n   - **Why it fits**: Matches the candidate's 9 years of backend experience, Python/API focus, and ability to build scalable internal services end-to-end.\n\n### Next Steps for the Candidate\n- Submit an application for the **Stripe Financial Business Insights** role in Bengaluru, highlighting end-to-end service ownership, Python/Node.js background, and REST API design.\n- Continue monitoring Ashby/Greenhouse boards for remote or Bengaluru-based backend engineering roles as new listings appear.",
+      "shortlist": [
+        {
+          "board": "greenhouse:stripe",
+          "id": "7543868",
+          "title": "Software Engineer, Financial Business Insights",
+          "score": 85,
+          "reasons": "The role asks for 8+ years designing and operating high-performance APIs and backend services, matching the candidate's 9 years of experience. The candidate's Python and relational database background fits Stripe's backend requirements.",
+          "gaps": "Requires 8+ years with specific dynamic languages (Ruby/Python) and financial tracking systems, though candidate has Python/Node and 9 years backend experience.",
+          "note": "With nine years of backend and API development experience and extensive work in Python, Node.js, and automated pipelines, I am well-prepared to contribute to Stripe's Financial Business Insights engineering team.",
+          "url": "https://stripe.com/jobs/search?gh_jid=7543868"
+        }
+      ],
+      "tokens": {
+        "input": 45922,
+        "output": 1039,
+        "total": 46961
+      },
+      "turns": 5,
+      "toolCalls": 15,
+      "toolErrors": 1,
+      "nudges": 0,
+      "postingsRead": 3,
+      "stopReason": "done",
+      "log": [
+        {
+          "tool": "find_board",
+          "args": {
+            "company": "Spotify"
+          },
+          "ok": true,
+          "ms": 230,
+          "summary": "no board found"
+        },
+        {
+          "tool": "find_board",
+          "args": {
+            "company": "Notion"
+          },
+          "ok": true,
+          "ms": 193,
+          "summary": "ashby:notion"
+        },
+        {
+          "tool": "find_board",
+          "args": {
+            "company": "Vercel"
+          },
+          "ok": true,
+          "ms": 208,
           "summary": "greenhouse:vercel"
         },
         {
           "tool": "search_board",
           "args": {
             "board": "greenhouse:stripe",
-            "location": "Bengaluru"
+            "location": "India"
           },
           "ok": true,
-          "ms": 82,
-          "summary": "32 of 721 rows match"
+          "ms": 54,
+          "summary": "4 of 721 rows match"
         },
         {
           "tool": "search_board",
@@ -77,7 +339,7 @@
             "board": "greenhouse:cloudflare"
           },
           "ok": true,
-          "ms": 75,
+          "ms": 58,
           "summary": "0 of 541 rows match"
         },
         {
@@ -87,7 +349,7 @@
             "board": "greenhouse:gitlab"
           },
           "ok": true,
-          "ms": 72,
+          "ms": 58,
           "summary": "233 of 246 rows match"
         },
         {
@@ -97,17 +359,18 @@
             "query": "Engineer"
           },
           "ok": true,
-          "ms": 278,
+          "ms": 249,
           "summary": "411 of 878 rows match"
         },
         {
           "tool": "search_board",
           "args": {
-            "board": "greenhouse:vercel"
+            "location": "Bengaluru",
+            "board": "smartrecruiters:BoschGroup"
           },
           "ok": true,
-          "ms": 59,
-          "summary": "81 of 81 rows match"
+          "ms": 1333,
+          "summary": "6 of 4000 rows match"
         },
         {
           "tool": "search_board",
@@ -115,133 +378,76 @@
             "board": "ashby:notion"
           },
           "ok": true,
-          "ms": 79,
+          "ms": 60,
           "summary": "174 of 174 rows match"
-        }
-      ],
-      "traceId": "fa8d6accbaa8429b90ed56c6b20991ac",
-      "ms": 9114,
-      "date": "2026-12-27"
-    },
-    {
-      "runId": "2026-12-27-greedy-e13c5884",
-      "strategy": "greedy",
-      "model": "gemini-3.5-flash-lite",
-      "summary": "I checked 6 company boards (Spotify was not found; Bosch Group experienced a rate-limit/upstream error during search) and scanned over 1,700 listings across Stripe, Cloudflare, GitLab, OpenAI, Notion, and Vercel. \n\nSince the target companies are primarily US or European headquarters with predominantly on-site, hybrid-US, or localized regional remote requirements, and the candidate profile specifically seeks roles in Bengaluru, India, or globally remote without geographic residency limits, there were no exact matching individual-contributor backend/full-stack roles satisfying both the location preferences and seniority requirements on these specific boards today.\n\n### What the candidate should do next:\n1. **Broaden Company Target List:** Look into companies with a stronger engineering presence or distributed remote hubs in India (e.g., global product companies with engineering centers in Bengaluru, or remote-first web3/AI startups).\n2. **Refine Location or Remote Filters:** If open to relocation or hybrid setups in specific tech hubs outside India, consider adjusting location constraints.\n3. **Re-check specialized boards:** Try searching again later or targeting specific developer-focused job platforms (such as Wellfound, Remote.co, or specific regional boards) that cater to distributed remote engineering talent.",
-      "shortlist": [],
-      "tokens": {
-        "input": 36672,
-        "output": 489,
-        "total": 37161
-      },
-      "turns": 5,
-      "toolCalls": 11,
-      "toolErrors": 1,
-      "stopReason": "done",
-      "log": [
-        {
-          "tool": "find_board",
-          "args": {
-            "company": "Spotify"
-          },
-          "ok": true,
-          "ms": 231,
-          "summary": "no board found"
-        },
-        {
-          "tool": "find_board",
-          "args": {
-            "company": "Notion"
-          },
-          "ok": true,
-          "ms": 196,
-          "summary": "ashby:notion"
-        },
-        {
-          "tool": "find_board",
-          "args": {
-            "company": "Vercel"
-          },
-          "ok": true,
-          "ms": 229,
-          "summary": "greenhouse:vercel"
         },
         {
           "tool": "search_board",
           "args": {
-            "board": "greenhouse:stripe"
+            "board": "greenhouse:vercel"
           },
           "ok": true,
-          "ms": 76,
-          "summary": "721 of 721 rows match"
+          "ms": 46,
+          "summary": "81 of 81 rows match"
         },
         {
           "tool": "search_board",
           "args": {
-            "board": "greenhouse:cloudflare"
-          },
-          "ok": true,
-          "ms": 77,
-          "summary": "541 of 541 rows match"
-        },
-        {
-          "tool": "search_board",
-          "args": {
-            "board": "greenhouse:gitlab"
-          },
-          "ok": true,
-          "ms": 72,
-          "summary": "246 of 246 rows match"
-        },
-        {
-          "tool": "search_board",
-          "args": {
-            "board": "ashby:openai"
-          },
-          "ok": true,
-          "ms": 295,
-          "summary": "878 of 878 rows match"
-        },
-        {
-          "tool": "search_board",
-          "args": {
-            "board": "smartrecruiters:BoschGroup",
-            "location": "India"
-          },
-          "ok": true,
-          "ms": 1038,
-          "summary": "17 of 4000 rows match"
-        },
-        {
-          "tool": "search_board",
-          "args": {
+            "location": "Bengaluru",
             "board": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
           },
           "ok": false,
-          "ms": 65,
+          "ms": 78,
           "summary": "UpstreamError: the job board is rate-limiting requests; try again later"
         },
         {
-          "tool": "search_board",
+          "tool": "read_posting",
           "args": {
-            "board": "ashby:notion"
+            "board": "greenhouse:stripe",
+            "id": "7543868"
           },
           "ok": true,
-          "ms": 80,
-          "summary": "174 of 174 rows match"
+          "ms": 49,
+          "summary": "Software Engineer, Financial Business Insights (6000 chars)"
         },
         {
-          "tool": "search_board",
+          "tool": "read_posting",
           "args": {
+            "board": "ashby:notion",
+            "id": "1fc309c8-da20-4ff2-84c7-8b863ece2b0a"
+          },
+          "ok": true,
+          "ms": 88,
+          "summary": "Software Engineer, Developer Platform (6000 chars)"
+        },
+        {
+          "tool": "read_posting",
+          "args": {
+            "id": "5778418004",
             "board": "greenhouse:vercel"
           },
           "ok": true,
-          "ms": 75,
-          "summary": "81 of 81 rows match"
+          "ms": 42,
+          "summary": "Forward-Deployed Engineer (3816 chars)"
+        },
+        {
+          "tool": "shortlist",
+          "args": {
+            "board": "greenhouse:stripe",
+            "gaps": "Requires 8+ years with specific dynamic languages (Ruby/Python) and financial tracking systems, though candidate has Python/Node and 9 years backend experience.",
+            "reasons": "The role asks for 8+ years designing and operating high-performance APIs and backend services, matching the candidate's 9 years of experience. The candidate's Python and relational database background fits Stripe's backend requirements.",
+            "title": "Software Engineer, Financial Business Insights",
+            "score": 85,
+            "note": "With nine years of backend and API development experience and extensive work in Python, Node.js, and automated pipelines, I am well-prepared to contribute to Stripe's Financial Business Insights engineering team.",
+            "id": "7543868"
+          },
+          "ok": true,
+          "ms": 0,
+          "summary": "shortlisted (1)"
         }
       ],
-      "traceId": "625f855972624ae9a1ace50800bb8f34",
-      "ms": 13863,
+      "traceId": "0f6a05233f2645ae84a47406e6058d4b",
+      "ms": 14954,
       "date": "2026-12-27"
     }
   ]
