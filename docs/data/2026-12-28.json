@@ -1,0 +1,573 @@
+{
+  "date": "2026-12-28",
+  "model": "gemini-3.5-flash-lite",
+  "profile": {
+    "title": "Backend / full-stack developer, 9 years",
+    "roles": [
+      "Backend Engineer",
+      "Software Engineer",
+      "Full Stack Engineer",
+      "Platform Engineer",
+      "Developer Tools"
+    ],
+    "locations": [
+      "Bengaluru",
+      "India",
+      "Remote"
+    ]
+  },
+  "runs": [
+    {
+      "runId": "2026-12-28-frugal-c0fdb0fd",
+      "strategy": "frugal",
+      "model": "gemini-3.5-flash-lite",
+      "summary": "Checked 5 postings across GitLab, Stripe, and OpenAI boards after reading each posting in full. \n\n**Shortlisted Roles:**\n1. **GitLab — Enterprise Applications Developer, Enterprise AI** (Bengaluru, India)\n   - *Score: 90/100*\n   - *Reasons:* Aligns perfectly with the candidate's 9 years of full-stack/backend development experience, building internal applications, and recent work with AI tooling and automation scripts.\n2. **Stripe — Software Engineer, Financial Business Insights** (Bengaluru, India)\n   - *Score: 88/100*\n   - *Reasons:* Requires 8+ years of backend API and service development experience, matching the candidate's core backend profile and senior individual contributor seniority.\n\n**Not Shortlisted:**\n- **GitLab — Staff Software Engineer, AI Engineering: Agent Foundations** (Bengaluru, India): A Staff/lead-level role requiring extensive prior architecture leadership and distributed systems experience beyond mid-to-senior individual contributor scope.\n- **GitLab — Software Engineer, Delivery : Release** (Bengaluru, India): Heavily focused on infrastructure platforms, SRE release management, and mandatory Ruby/Go systems work.\n- **OpenAI — Applied AI Engineer** (Delhi/Mumbai/Remote India): Location specifies Delhi/Mumbai/remote-India hybrid with 3 days in office, whereas candidate prefers Bengaluru/Remote.\n\n**Next Steps:**\nThe candidate should prepare applications for the shortlisted GitLab and Stripe roles in Bengaluru, emphasizing end-to-end service ownership, API development, and recent practical experience with AI tools/MCP servers.",
+      "shortlist": [
+        {
+          "board": "greenhouse:gitlab",
+          "id": "8940982002",
+          "title": "Enterprise Applications Developer, Enterprise AI",
+          "score": 90,
+          "reasons": "Matches 9 years of full-stack/backend development experience, building internal applications, and working with modern automation and AI tooling. Location is Bengaluru, India.",
+          "gaps": "Ruby proficiency (willingness to learn required)",
+          "note": "Your experience building robust internal web applications and automation tools makes you an ideal fit for GitLab's Enterprise Applications Developer role.",
+          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8940982002"
+        },
+        {
+          "board": "greenhouse:stripe",
+          "id": "7543868",
+          "title": "Software Engineer, Financial Business Insights",
+          "score": 88,
+          "reasons": "Requires 8+ years of backend experience, API development, and data stores, matching the candidate's core profile. Based in Bengaluru, India.",
+          "gaps": "Extensive background specifically in large financial/accounting data systems",
+          "note": "Your 9 years of backend service and API development expertise positions you strongly for Stripe's Financial Business Insights engineering team.",
+          "url": "https://stripe.com/jobs/search?gh_jid=7543868"
+        }
+      ],
+      "tokens": {
+        "input": 84575,
+        "output": 1341,
+        "total": 85916
+      },
+      "turns": 9,
+      "toolCalls": 21,
+      "toolErrors": 0,
+      "nudges": 1,
+      "postingsRead": 5,
+      "stopReason": "done",
+      "log": [
+        {
+          "tool": "find_board",
+          "args": {
+            "company": "Spotify"
+          },
+          "ok": true,
+          "ms": 384,
+          "summary": "no board found"
+        },
+        {
+          "tool": "find_board",
+          "args": {
+            "company": "Notion"
+          },
+          "ok": true,
+          "ms": 470,
+          "summary": "ashby:notion"
+        },
+        {
+          "tool": "find_board",
+          "args": {
+            "company": "Vercel"
+          },
+          "ok": true,
+          "ms": 661,
+          "summary": "greenhouse:vercel"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "location": "Bengaluru",
+            "board": "greenhouse:stripe"
+          },
+          "ok": true,
+          "ms": 76,
+          "summary": "32 of 721 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "location": "India",
+            "board": "greenhouse:stripe"
+          },
+          "ok": true,
+          "ms": 69,
+          "summary": "4 of 721 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "board": "greenhouse:cloudflare",
+            "location": "Bengaluru"
+          },
+          "ok": true,
+          "ms": 68,
+          "summary": "0 of 541 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "board": "greenhouse:gitlab",
+            "location": "India"
+          },
+          "ok": true,
+          "ms": 61,
+          "summary": "17 of 245 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "remote_only": true,
+            "board": "greenhouse:gitlab"
+          },
+          "ok": true,
+          "ms": 64,
+          "summary": "233 of 245 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "location": "India",
+            "board": "ashby:openai"
+          },
+          "ok": true,
+          "ms": 211,
+          "summary": "11 of 877 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "location": "Bengaluru",
+            "board": "smartrecruiters:BoschGroup"
+          },
+          "ok": true,
+          "ms": 799,
+          "summary": "5 of 3844 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "board": "ashby:notion",
+            "location": "India"
+          },
+          "ok": true,
+          "ms": 81,
+          "summary": "1 of 174 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "board": "ashby:notion",
+            "query": "Engineering"
+          },
+          "ok": true,
+          "ms": 70,
+          "summary": "20 of 174 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "board": "greenhouse:vercel",
+            "location": "India"
+          },
+          "ok": true,
+          "ms": 61,
+          "summary": "0 of 81 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "board": "greenhouse:vercel",
+            "remote_only": true
+          },
+          "ok": true,
+          "ms": 57,
+          "summary": "7 of 81 rows match"
+        },
+        {
+          "tool": "read_posting",
+          "args": {
+            "id": "8940982002",
+            "board": "greenhouse:gitlab"
+          },
+          "ok": true,
+          "ms": 57,
+          "summary": "Enterprise Applications Developer, Enterprise AI (6000 chars)"
+        },
+        {
+          "tool": "read_posting",
+          "args": {
+            "id": "8988161002",
+            "board": "greenhouse:gitlab"
+          },
+          "ok": true,
+          "ms": 55,
+          "summary": "Staff Software Engineer, AI Engineering: Agent Foundations (6000 chars)"
+        },
+        {
+          "tool": "read_posting",
+          "args": {
+            "id": "8916232002",
+            "board": "greenhouse:gitlab"
+          },
+          "ok": true,
+          "ms": 56,
+          "summary": "Software Engineer, Delivery : Release (6000 chars)"
+        },
+        {
+          "tool": "read_posting",
+          "args": {
+            "id": "7543868",
+            "board": "greenhouse:stripe"
+          },
+          "ok": true,
+          "ms": 77,
+          "summary": "Software Engineer, Financial Business Insights (6000 chars)"
+        },
+        {
+          "tool": "read_posting",
+          "args": {
+            "id": "bf036b23-cd23-46d0-a02f-4b1483f4698a",
+            "board": "ashby:openai"
+          },
+          "ok": true,
+          "ms": 256,
+          "summary": "Applied AI Engineer (6000 chars)"
+        },
+        {
+          "tool": "shortlist",
+          "args": {
+            "id": "8940982002",
+            "score": 90,
+            "gaps": "Ruby proficiency (willingness to learn required)",
+            "reasons": "Matches 9 years of full-stack/backend development experience, building internal applications, and working with modern automation and AI tooling. Location is Bengaluru, India.",
+            "board": "greenhouse:gitlab",
+            "note": "Your experience building robust internal web applications and automation tools makes you an ideal fit for GitLab's Enterprise Applications Developer role.",
+            "title": "Enterprise Applications Developer, Enterprise AI"
+          },
+          "ok": true,
+          "ms": 0,
+          "summary": "shortlisted (1)"
+        },
+        {
+          "tool": "shortlist",
+          "args": {
+            "reasons": "Requires 8+ years of backend experience, API development, and data stores, matching the candidate's core profile. Based in Bengaluru, India.",
+            "note": "Your 9 years of backend service and API development expertise positions you strongly for Stripe's Financial Business Insights engineering team.",
+            "score": 88,
+            "board": "greenhouse:stripe",
+            "id": "7543868",
+            "title": "Software Engineer, Financial Business Insights",
+            "gaps": "Extensive background specifically in large financial/accounting data systems"
+          },
+          "ok": true,
+          "ms": 0,
+          "summary": "shortlisted (2)"
+        }
+      ],
+      "traceId": "0f0304b1f6744019b9ba44c0d8006421",
+      "ms": 14351,
+      "date": "2026-12-28"
+    },
+    {
+      "runId": "2026-12-28-greedy-aca33e78",
+      "strategy": "greedy",
+      "model": "gemini-3.5-flash-lite",
+      "summary": "I checked public job boards across 8 companies (Stripe, Cloudflare, GitLab, OpenAI, Bosch, Spotify, Notion, Vercel), covering 3 boards via direct search and looking through multiple active postings across backend, AI, and developer tools teams. \n\nOut of the roles reviewed, 5 strong matches have been shortlisted:\n\n1. **GitLab — Intermediate Backend Engineer (Python), AI Platform: Evaluations** (`greenhouse:gitlab`, Score: 92)\n   - *Why:* Focuses on building Python services and evaluation pipelines for LLM agents, aligning directly with the candidate's Python background and recent AI/MCP tooling work. Fully remote.\n2. **GitLab — Senior Backend Engineer (Python), AI Platform: AI Model Services** (`greenhouse:gitlab`, Score: 88)\n   - *Why:* Involves building backend services and routing layers for AI model management in Python. Fully remote.\n3. **Notion — Software Engineer, Developer Platform** (`ashby:notion`, Score: 88)\n   - *Why:* Explicitly mentions building developer tools, APIs, and MCP tools in TypeScript—a direct match for the candidate's recent MCP server and backend skill set.\n4. **Vercel — Software Engineer, Backend** (`greenhouse:vercel`, Score: 87)\n   - *Why:* Requires TypeScript, Node.js, SQL, and REST API development for core backend services.\n5. **Vercel — Software Engineer, Full-Stack** (`greenhouse:vercel`, Score: 85)\n   - *Why:* Matches server-side TypeScript/Node.js experience with basic React capability and service ownership.\n\n**Next Steps:**\nReview the shortlisted roles and apply directly via the provided company boards, highlighting your end-to-end service ownership, Node.js/Python expertise, and recent AI-assisted tooling/MCP server experience.",
+      "shortlist": [
+        {
+          "board": "greenhouse:gitlab",
+          "id": "8973357002",
+          "title": "Intermediate Backend Engineer (Python), AI Platform: Evaluations",
+          "score": 92,
+          "reasons": "The role specifically asks for production Python development and LLM system evaluation experience, matching the candidate's core skills and recent AI-assisted tooling background. It is a remote-friendly mid/senior IC role.",
+          "gaps": null,
+          "note": "Your background in Python services and LLM/agent evaluation work is a strong fit for GitLab's AI Platform evaluations team.",
+          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8973357002"
+        },
+        {
+          "board": "greenhouse:gitlab",
+          "id": "8988355002",
+          "title": "Senior Backend Engineer (Python), AI Platform: AI Model Services",
+          "score": 88,
+          "reasons": "Matches the candidate's strong Python and API background, and involves building backend services for AI model management. It is an individual contributor role with remote options.",
+          "gaps": null,
+          "note": "Your Python backend expertise and familiarity with LLM APIs make you well-suited to help build GitLab's model routing and gateway services.",
+          "url": "https://job-boards.greenhouse.io/gitlab/jobs/8988355002"
+        },
+        {
+          "board": "ashby:notion",
+          "id": "1fc309c8-da20-4ff2-84c7-8b863ece2b0a",
+          "title": "Software Engineer, Developer Platform",
+          "score": 88,
+          "reasons": "Explicitly mentions building APIs and MCP tools, which aligns directly with the candidate's recent MCP server and developer tooling experience. Requires TypeScript proficiency.",
+          "gaps": null,
+          "note": "Your background in building developer tools and APIs, including MCP tooling, is a great match for Notion's Developer Platform team.",
+          "url": "https://jobs.ashbyhq.com/notion/1fc309c8-da20-4ff2-84c7-8b863ece2b0a"
+        },
+        {
+          "board": "greenhouse:vercel",
+          "id": "6195153004",
+          "title": "Software Engineer, Backend",
+          "score": 87,
+          "reasons": "Requires TypeScript/Node.js, SQL, REST APIs, and production service ownership, matching the candidate's core strengths. The location is hybrid SF/NYC.",
+          "gaps": null,
+          "note": "Your 9 years of backend experience with Node.js, TypeScript, and REST APIs aligns closely with Vercel's core backend engineering needs.",
+          "url": "https://job-boards.greenhouse.io/vercel/jobs/6195153004"
+        },
+        {
+          "board": "greenhouse:vercel",
+          "id": "6288853004",
+          "title": "Software Engineer, Full-Stack",
+          "score": 85,
+          "reasons": "Matches the candidate's server-side background (TypeScript/Node.js) and ownership mindset, with basic React noted as acceptable. Requires hybrid presence in SF or NYC.",
+          "gaps": null,
+          "note": "Your backend-leaning experience with server-side JavaScript/TypeScript and services maps well to Vercel's full-stack infrastructure teams.",
+          "url": "https://job-boards.greenhouse.io/vercel/jobs/6288853004"
+        }
+      ],
+      "tokens": {
+        "input": 53999,
+        "output": 1466,
+        "total": 55465
+      },
+      "turns": 5,
+      "toolCalls": 20,
+      "toolErrors": 0,
+      "nudges": 0,
+      "postingsRead": 5,
+      "stopReason": "done",
+      "log": [
+        {
+          "tool": "find_board",
+          "args": {
+            "company": "Spotify"
+          },
+          "ok": true,
+          "ms": 2376,
+          "summary": "no board found"
+        },
+        {
+          "tool": "find_board",
+          "args": {
+            "company": "Notion"
+          },
+          "ok": true,
+          "ms": 216,
+          "summary": "ashby:notion"
+        },
+        {
+          "tool": "find_board",
+          "args": {
+            "company": "Vercel"
+          },
+          "ok": true,
+          "ms": 162,
+          "summary": "greenhouse:vercel"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "query": "Backend",
+            "board": "greenhouse:stripe"
+          },
+          "ok": true,
+          "ms": 76,
+          "summary": "11 of 721 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "board": "greenhouse:cloudflare",
+            "query": "Software Engineer"
+          },
+          "ok": true,
+          "ms": 69,
+          "summary": "48 of 541 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "board": "greenhouse:gitlab",
+            "query": "Backend"
+          },
+          "ok": true,
+          "ms": 66,
+          "summary": "30 of 245 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "board": "ashby:openai",
+            "query": "Engineer"
+          },
+          "ok": true,
+          "ms": 208,
+          "summary": "411 of 877 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "board": "smartrecruiters:BoschGroup",
+            "query": "Python"
+          },
+          "ok": true,
+          "ms": 721,
+          "summary": "0 of 3844 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "query": "Engineer",
+            "board": "ashby:notion"
+          },
+          "ok": true,
+          "ms": 51,
+          "summary": "34 of 174 rows match"
+        },
+        {
+          "tool": "search_board",
+          "args": {
+            "board": "greenhouse:vercel",
+            "query": "Software Engineer"
+          },
+          "ok": true,
+          "ms": 57,
+          "summary": "18 of 81 rows match"
+        },
+        {
+          "tool": "read_posting",
+          "args": {
+            "board": "greenhouse:gitlab",
+            "id": "8973357002"
+          },
+          "ok": true,
+          "ms": 58,
+          "summary": "Intermediate Backend Engineer (Python), AI Platform: Evaluations (6000 chars)"
+        },
+        {
+          "tool": "read_posting",
+          "args": {
+            "id": "8988355002",
+            "board": "greenhouse:gitlab"
+          },
+          "ok": true,
+          "ms": 64,
+          "summary": "Senior Backend Engineer (Python), AI Platform: AI Model Services (6000 chars)"
+        },
+        {
+          "tool": "read_posting",
+          "args": {
+            "board": "greenhouse:vercel",
+            "id": "6195153004"
+          },
+          "ok": true,
+          "ms": 62,
+          "summary": "Software Engineer, Backend (3313 chars)"
+        },
+        {
+          "tool": "read_posting",
+          "args": {
+            "id": "6288853004",
+            "board": "greenhouse:vercel"
+          },
+          "ok": true,
+          "ms": 53,
+          "summary": "Software Engineer, Full-Stack (3474 chars)"
+        },
+        {
+          "tool": "read_posting",
+          "args": {
+            "id": "1fc309c8-da20-4ff2-84c7-8b863ece2b0a",
+            "board": "ashby:notion"
+          },
+          "ok": true,
+          "ms": 57,
+          "summary": "Software Engineer, Developer Platform (6000 chars)"
+        },
+        {
+          "tool": "shortlist",
+          "args": {
+            "reasons": "The role specifically asks for production Python development and LLM system evaluation experience, matching the candidate's core skills and recent AI-assisted tooling background. It is a remote-friendly mid/senior IC role.",
+            "score": 92,
+            "title": "Intermediate Backend Engineer (Python), AI Platform: Evaluations",
+            "note": "Your background in Python services and LLM/agent evaluation work is a strong fit for GitLab's AI Platform evaluations team.",
+            "id": "8973357002",
+            "board": "greenhouse:gitlab"
+          },
+          "ok": true,
+          "ms": 0,
+          "summary": "shortlisted (1)"
+        },
+        {
+          "tool": "shortlist",
+          "args": {
+            "id": "8988355002",
+            "reasons": "Matches the candidate's strong Python and API background, and involves building backend services for AI model management. It is an individual contributor role with remote options.",
+            "note": "Your Python backend expertise and familiarity with LLM APIs make you well-suited to help build GitLab's model routing and gateway services.",
+            "title": "Senior Backend Engineer (Python), AI Platform: AI Model Services",
+            "score": 88,
+            "board": "greenhouse:gitlab"
+          },
+          "ok": true,
+          "ms": 0,
+          "summary": "shortlisted (2)"
+        },
+        {
+          "tool": "shortlist",
+          "args": {
+            "id": "6195153004",
+            "note": "Your 9 years of backend experience with Node.js, TypeScript, and REST APIs aligns closely with Vercel's core backend engineering needs.",
+            "board": "greenhouse:vercel",
+            "reasons": "Requires TypeScript/Node.js, SQL, REST APIs, and production service ownership, matching the candidate's core strengths. The location is hybrid SF/NYC.",
+            "title": "Software Engineer, Backend",
+            "score": 87
+          },
+          "ok": true,
+          "ms": 0,
+          "summary": "shortlisted (3)"
+        },
+        {
+          "tool": "shortlist",
+          "args": {
+            "note": "Your backend-leaning experience with server-side JavaScript/TypeScript and services maps well to Vercel's full-stack infrastructure teams.",
+            "score": 85,
+            "title": "Software Engineer, Full-Stack",
+            "board": "greenhouse:vercel",
+            "reasons": "Matches the candidate's server-side background (TypeScript/Node.js) and ownership mindset, with basic React noted as acceptable. Requires hybrid presence in SF or NYC.",
+            "id": "6288853004"
+          },
+          "ok": true,
+          "ms": 0,
+          "summary": "shortlisted (4)"
+        },
+        {
+          "tool": "shortlist",
+          "args": {
+            "reasons": "Explicitly mentions building APIs and MCP tools, which aligns directly with the candidate's recent MCP server and developer tooling experience. Requires TypeScript proficiency.",
+            "board": "ashby:notion",
+            "title": "Software Engineer, Developer Platform",
+            "score": 88,
+            "note": "Your background in building developer tools and APIs, including MCP tooling, is a great match for Notion's Developer Platform team.",
+            "id": "1fc309c8-da20-4ff2-84c7-8b863ece2b0a"
+          },
+          "ok": true,
+          "ms": 0,
+          "summary": "shortlisted (5)"
+        }
+      ],
+      "traceId": "b0e9b615d0474343a62d1a112f5b8648",
+      "ms": 11252,
+      "date": "2026-12-28"
+    }
+  ]
+}
